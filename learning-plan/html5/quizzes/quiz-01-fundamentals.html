@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Fundamentals Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            display: none;
+        }
+        
+        .question.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .question h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .option.correct {
+            border-color: #28a745;
+            background: #28a745;
+            color: white;
+        }
+        
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #dc3545;
+            color: white;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .results {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .certificate {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .timer {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="header">
+            <h1>HTML5 Fundamentals Quiz</h1>
+            <p>Test your knowledge of HTML5 basics, semantic elements, and document structure</p>
+            <div class="timer" id="timer">Time: 00:00</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="quizContent">
+            <!-- Questions will be dynamically loaded here -->
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+            <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()" style="display: none;">Submit Quiz</button>
+        </div>
+
+        <div id="results" class="results">
+            <!-- Results will be shown here -->
+        </div>
+    </div>
+
+    <script>
+        // Quiz questions
+        const questions = [
+            {
+                question: "What is the purpose of the &lt;!DOCTYPE html&gt; declaration?",
+                options: [
+                    "To define the document type as HTML5",
+                    "To create a new HTML document",
+                    "To link CSS stylesheets",
+                    "To add JavaScript functionality"
+                ],
+                correct: 0,
+                explanation: "The &lt;!DOCTYPE html&gt; declaration tells the browser that this is an HTML5 document and should be rendered in standards mode."
+            },
+            {
+                question: "Which HTML5 element is used to define the main content of a document?",
+                options: [
+                    "&lt;main&gt;",
+                    "&lt;content&gt;",
+                    "&lt;body&gt;",
+                    "&lt;section&gt;"
+                ],
+                correct: 0,
+                explanation: "The &lt;main&gt; element specifies the main content of a document. There should be only one &lt;main&gt; element per page."
+            },
+            {
+                question: "What is the purpose of semantic elements in HTML5?",
+                options: [
+                    "To make the code more readable and accessible",
+                    "To add styling to the page",
+                    "To create animations",
+                    "To improve page loading speed"
+                ],
+                correct: 0,
+                explanation: "Semantic elements clearly describe their meaning to both the browser and the developer, making code more readable and accessible."
+            },
+            {
+                question: "Which element is used to create navigation links?",
+                options: [
+                    "&lt;nav&gt;",
+                    "&lt;menu&gt;",
+                    "&lt;navigation&gt;",
+                    "&lt;links&gt;"
+                ],
+                correct: 0,
+                explanation: "The &lt;nav&gt; element defines a set of navigation links and is commonly used for site navigation menus."
+            },
+            {
+                question: "What does the &lt;article&gt; element represent?",
+                options: [
+                    "A self-contained composition",
+                    "A sidebar",
+                    "A footer",
+                    "A header"
+                ],
+                correct: 0,
+                explanation: "The &lt;article&gt; element represents a self-contained composition that could be distributed independently."
+            },
+            {
+                question: "Which meta tag is essential for mobile responsiveness?",
+                options: [
+                    "&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;",
+                    "&lt;meta charset=\"UTF-8\"&gt;",
+                    "&lt;meta name=\"description\" content=\"...\"&gt;",
+                    "&lt;meta name=\"keywords\" content=\"...\"&gt;"
+                ],
+                correct: 0,
+                explanation: "The viewport meta tag controls the page's width and scaling on different devices, making it essential for responsive design."
+            },
+            {
+                question: "What is the correct order of heading elements for proper hierarchy?",
+                options: [
+                    "h1, h2, h3, h4, h5, h6",
+                    "h6, h5, h4, h3, h2, h1",
+                    "h1, h3, h2, h4, h5, h6",
+                    "Any order is acceptable"
+                ],
+                correct: 0,
+                explanation: "Headings should follow a logical hierarchy starting with h1 (main title) and descending to h6 (smallest heading)."
+            },
+            {
+                question: "Which element is used to define content aside from the main content?",
+                options: [
+                    "&lt;aside&gt;",
+                    "&lt;sidebar&gt;",
+                    "&lt;section&gt;",
+                    "&lt;div&gt;"
+                ],
+                correct: 0,
+                explanation: "The &lt;aside&gt; element defines content that is tangentially related to the content around it, like sidebars."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let startTime = Date.now();
+        let timerInterval;
+
+        // Initialize quiz
+        function initQuiz() {
+            userAnswers = new Array(questions.length).fill(null);
+            showQuestion(0);
+            startTimer();
+        }
+
+        // Show question
+        function showQuestion(index) {
+            const question = questions[index];
+            const quizHTML = `
+                <div class="question active">
+                    <h3>Question ${index + 1} of ${questions.length}</h3>
+                    <p>${question.question}</p>
+                    <div class="options">
+                        ${question.options.map((option, optionIndex) => `
+                            <div class="option" onclick="selectOption(${optionIndex})" id="option-${optionIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            `;
+            
+            document.getElementById('quizContent').innerHTML = quizHTML;
+            updateProgress();
+            updateButtons();
+        }
+
+        // Select option
+        function selectOption(optionIndex) {
+            // Remove previous selections
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Mark selected option
+            document.getElementById(`option-${optionIndex}`).classList.add('selected');
+            
+            // Store answer
+            userAnswers[currentQuestion] = optionIndex;
+            
+            // Show feedback
+            showFeedback(optionIndex);
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        // Show feedback
+        function showFeedback(selectedOption) {
+            const question = questions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const isCorrect = selectedOption === question.correct;
+            
+            // Mark correct/incorrect options
+            document.querySelectorAll('.option').forEach((opt, index) => {
+                if (index === question.correct) {
+                    opt.classList.add('correct');
+                } else if (index === selectedOption && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            // Show feedback message
+            feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.style.display = 'block';
+            feedback.innerHTML = `
+                <strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong><br>
+                ${question.explanation}
+            `;
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                // Show submit button on last question
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('submitBtn').style.display = 'inline-block';
+            }
+        }
+
+        // Previous question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        // Submit quiz
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            showResults();
+        }
+
+        // Show results
+        function showResults() {
+            const correctAnswers = userAnswers.filter((answer, index) => answer === questions[index].correct).length;
+            const percentage = Math.round((correctAnswers / questions.length) * 100);
+            const timeSpent = Math.round((Date.now() - startTime) / 1000);
+            
+            let feedback = '';
+            let certificate = '';
+            
+            if (percentage >= 90) {
+                feedback = 'Excellent! You have mastered HTML5 fundamentals!';
+                certificate = '🏆 HTML5 Fundamentals Expert';
+            } else if (percentage >= 75) {
+                feedback = 'Great job! You have a solid understanding of HTML5.';
+                certificate = '🎓 HTML5 Fundamentals Graduate';
+            } else if (percentage >= 60) {
+                feedback = 'Good work! You understand the basics well.';
+                certificate = '📚 HTML5 Fundamentals Student';
+            } else {
+                feedback = 'Keep practicing! Review the lessons and try again.';
+                certificate = '📖 HTML5 Fundamentals Learner';
+            }
+            
+            const resultsHTML = `
+                <div class="results">
+                    <div class="score">${percentage}%</div>
+                    <h2>${feedback}</h2>
+                    <p>You got ${correctAnswers} out of ${questions.length} questions correct.</p>
+                    <p>Time spent: ${Math.floor(timeSpent / 60)}:${(timeSpent % 60).toString().padStart(2, '0')}</p>
+                    
+                    <div class="certificate">
+                        <h3>${certificate}</h3>
+                        <p>Congratulations on completing the HTML5 Fundamentals Quiz!</p>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="location.reload()">Take Quiz Again</button>
+                </div>
+            `;
+            
+            document.getElementById('quizContent').style.display = 'none';
+            document.querySelector('.controls').style.display = 'none';
+            document.getElementById('results').innerHTML = resultsHTML;
+            document.getElementById('results').style.display = 'block';
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // Update buttons
+        function updateButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = userAnswers[currentQuestion] === null;
+        }
+
+        // Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                const elapsed = Math.round((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('timer').textContent = `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Initialize quiz when page loads
+        document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>

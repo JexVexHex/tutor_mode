@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Tiny Tutorial™ - Learn HTML5 Interactively</title>
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-accent: #f3f4f6;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --radius: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 0 3px 3px 0;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .header h1::after {
+            content: '™';
+            font-size: 1.5rem;
+            position: absolute;
+            top: -0.5rem;
+            right: -2rem;
+            color: var(--accent-color);
+            animation: bounce 2s infinite;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+
+        .nav-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-tab:hover:not(.active) {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Lesson Cards */
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .lesson-card {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .lesson-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .lesson-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .lesson-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        /* Practice Section */
+        .practice-section {
+            background: var(--bg-accent);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .practice-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .code-editor {
+            background: #1e293b;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            color: #e2e8f0;
+            position: relative;
+        }
+
+        .code-editor textarea {
+            width: 100%;
+            min-height: 200px;
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+        }
+
+        .code-editor::before {
+            content: 'HTML';
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question {
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .question:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .option:hover::before {
+            transform: translateX(100%);
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-accent);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .option.correct {
+            border-color: var(--secondary-color);
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Results */
+        .results {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-accent);
+            border-radius: var(--radius);
+            margin: 2rem 0;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feedback {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Animation */
+        .success-checkmark {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            position: relative;
+            animation: checkmark 0.5s ease-in-out;
+        }
+
+        .success-checkmark::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+        }
+
+        @keyframes checkmark {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>HTML5 Tiny Tutorial™</h1>
+            <p>Master HTML5 with interactive lessons, hands-on practice, and real-time feedback. Learn modern web development the fun way!</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="overview">Overview</button>
+            <button class="nav-tab" data-section="lessons">Lessons</button>
+            <button class="nav-tab" data-section="practice">Practice</button>
+            <button class="nav-tab" data-section="quiz">Quiz</button>
+            <button class="nav-tab" data-section="progress">Progress</button>
+        </nav>
+
+        <!-- Overview Section -->
+        <section id="overview" class="content-section active">
+            <div class="lesson-grid">
+                <div class="lesson-card" onclick="startLesson(1)">
+                    <h3>🎯 Module 1: HTML5 Fundamentals</h3>
+                    <p>Learn the basics of HTML5, semantic elements, and document structure. Perfect for beginners!</p>
+                    <span class="lesson-status status-pending">Not Started</span>
+                </div>
+                <div class="lesson-card" onclick="startLesson(2)">
+                    <h3>📝 Module 2: Content Elements</h3>
+                    <p>Master text formatting, media elements, lists, tables, and forms with modern HTML5 features.</p>
+                    <span class="lesson-status status-pending">Not Started</span>
+                </div>
+                <div class="lesson-card" onclick="startLesson(3)">
+                    <h3>🚀 Module 3: Advanced Features</h3>
+                    <p>Explore accessibility, SEO best practices, and cutting-edge HTML5 capabilities.</p>
+                    <span class="lesson-status status-pending">Not Started</span>
+                </div>
+                <div class="lesson-card" onclick="startQuiz()">
+                    <h3>🧠 Final Assessment</h3>
+                    <p>Test your knowledge with our comprehensive quiz and earn your HTML5 certification!</p>
+                    <span class="lesson-status status-pending">Not Started</span>
+                </div>
+            </div>
+
+            <div class="practice-section">
+                <h3>🎨 What You'll Learn</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin: 0.5rem 0; padding: 0.5rem; background: var(--bg-primary); border-radius: var(--radius);">✅ Semantic HTML5 elements and their importance</li>
+                    <li style="margin: 0.5rem 0; padding: 0.5rem; background: var(--bg-primary); border-radius: var(--radius);">✅ Modern document structure and best practices</li>
+                    <li style="margin: 0.5rem 0; padding: 0.5rem; background: var(--bg-primary); border-radius: var(--radius);">✅ Accessibility and SEO optimization</li>
+                    <li style="margin: 0.5rem 0; padding: 0.5rem; background: var(--bg-primary); border-radius: var(--radius);">✅ Interactive forms and validation</li>
+                    <li style="margin: 0.5rem 0; padding: 0.5rem; background: var(--bg-primary); border-radius: var(--radius);">✅ Responsive design principles</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Lessons Section -->
+        <section id="lessons" class="content-section">
+            <div id="lessonContent">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Select a lesson to begin your HTML5 journey!</h2>
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <section id="practice" class="content-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Practice Exercises</h2>
+            
+            <div class="practice-section">
+                <h3>Exercise 1: Create a Blog Post Structure</h3>
+                <p>Use semantic HTML5 elements to create a well-structured blog post. Include a header, main content, sidebar, and footer.</p>
+                
+                <div class="code-editor">
+                    <textarea id="practice1" placeholder="Write your HTML code here..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" onclick="validatePractice(1)">Check My Code</button>
+                <div id="practice1-result" style="margin-top: 1rem;"></div>
+            </div>
+
+            <div class="practice-section">
+                <h3>Exercise 2: Build a Contact Form</h3>
+                <p>Create an accessible contact form with proper labels, input types, and validation attributes.</p>
+                
+                <div class="code-editor">
+                    <textarea id="practice2" placeholder="Write your HTML code here..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" onclick="validatePractice(2)">Check My Code</button>
+                <div id="practice2-result" style="margin-top: 1rem;"></div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="content-section">
+            <div id="quizContainer">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">HTML5 Knowledge Quiz</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: var(--text-secondary);">Test your HTML5 knowledge with these interactive questions!</p>
+                
+                <button class="btn btn-primary" onclick="startQuiz()" style="display: block; margin: 0 auto;">Start Quiz</button>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="content-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Your Learning Progress</h2>
+            
+            <div class="practice-section">
+                <h3>📊 Progress Overview</h3>
+                <div id="progressStats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                    <!-- Progress stats will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="practice-section">
+                <h3>🏆 Achievements</h3>
+                <div id="achievements" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                    <!-- Achievements will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Tutorial State Management
+        let currentProgress = 0;
+        let completedLessons = [];
+        let quizScore = 0;
+        let practiceResults = {};
+
+        // Lesson Content
+        const lessons = {
+            1: {
+                title: "HTML5 Fundamentals",
+                content: `
+                    <h2>🎯 Module 1: HTML5 Fundamentals</h2>
+                    <div style="background: var(--bg-accent); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+                        <h3>What is HTML5?</h3>
+                        <p>HTML5 is the latest version of the HyperText Markup Language, the standard markup language for creating web pages. It introduces new semantic elements, multimedia support, and improved accessibility features.</p>
+                        
+                        <h3>Key Features:</h3>
+                        <ul>
+                            <li><strong>Semantic Elements:</strong> &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;</li>
+                            <li><strong>Multimedia Support:</strong> Native &lt;audio&gt; and &lt;video&gt; elements</li>
+                            <li><strong>Canvas & SVG:</strong> Graphics and animations</li>
+                            <li><strong>Form Enhancements:</strong> New input types and validation</li>
+                            <li><strong>Accessibility:</strong> Better screen reader support</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: var(--bg-accent); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+                        <h3>Document Structure</h3>
+                        <div class="code-editor">
+                            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My HTML5 Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Page Title&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;section&gt;
+            &lt;h2&gt;Main Content&lt;/h2&gt;
+            &lt;p&gt;Your content here...&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2024 My Website&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="completeLesson(1)">Mark as Complete</button>
+                `
+            },
+            2: {
+                title: "Content Elements",
+                content: `
+                    <h2>📝 Module 2: Content Elements</h2>
+                    <div style="background: var(--bg-accent); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+                        <h3>Text Elements</h3>
+                        <p>HTML5 provides various elements for structuring and formatting text content:</p>
+                        
+                        <div class="code-editor">
+                            <pre><code>&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h2&gt;Sub Heading&lt;/h2&gt;
+&lt;p&gt;Paragraph text with &lt;strong&gt;bold&lt;/strong&gt; and &lt;em&gt;italic&lt;/em&gt; formatting.&lt;/p&gt;
+&lt;blockquote&gt;This is a blockquote for important text.&lt;/blockquote&gt;
+&lt;code&gt;Inline code example&lt;/code&gt;
+&lt;pre&gt;
+    // Code block
+    function example() {
+        return "Hello World";
+    }
+&lt;/pre&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--bg-accent); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+                        <h3>Lists and Tables</h3>
+                        <div class="code-editor">
+                            <pre><code>&lt;!-- Unordered List --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Item 1&lt;/li&gt;
+    &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;li&gt;Item 3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered List --&gt;
+&lt;ol&gt;
+    &lt;li&gt;First step&lt;/li&gt;
+    &lt;li&gt;Second step&lt;/li&gt;
+    &lt;li&gt;Third step&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Table --&gt;
+&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;Age&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;John&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="completeLesson(2)">Mark as Complete</button>
+                `
+            },
+            3: {
+                title: "Advanced Features",
+                content: `
+                    <h2>🚀 Module 3: Advanced Features</h2>
+                    <div style="background: var(--bg-accent); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+                        <h3>Accessibility Best Practices</h3>
+                        <p>Making your HTML5 content accessible to all users:</p>
+                        
+                        <div class="code-editor">
+                            <pre><code>&lt;!-- Proper heading hierarchy --&gt;
+&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h2&gt;Section Title&lt;/h2&gt;
+&lt;h3&gt;Subsection Title&lt;/h3&gt;
+
+&lt;!-- Alt text for images --&gt;
+&lt;img src="image.jpg" alt="Descriptive text about the image"&gt;
+
+&lt;!-- Form labels --&gt;
+&lt;label for="email"&gt;Email Address:&lt;/label&gt;
+&lt;input type="email" id="email" name="email" required&gt;
+
+&lt;!-- ARIA labels --&gt;
+&lt;button aria-label="Close dialog"&gt;×&lt;/button&gt;
+&lt;nav aria-label="Main navigation"&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--bg-accent); padding: 2rem; border-radius: var(--radius); margin: 2rem 0;">
+                        <h3>Modern HTML5 Features</h3>
+                        <div class="code-editor">
+                            <pre><code>&lt;!-- Data attributes --&gt;
+&lt;div data-user-id="123" data-role="admin"&gt;User Content&lt;/div&gt;
+
+&lt;!-- Custom elements --&gt;
+&lt;my-custom-element&gt;Custom content&lt;/my-custom-element&gt;
+
+&lt;!-- Template element --&gt;
+&lt;template id="user-template"&gt;
+    &lt;div class="user-card"&gt;
+        &lt;h3&gt;&lt;slot name="name"&gt;&lt;/slot&gt;&lt;/h3&gt;
+        &lt;p&gt;&lt;slot name="email"&gt;&lt;/slot&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;!-- Picture element for responsive images --&gt;
+&lt;picture&gt;
+    &lt;source media="(min-width: 800px)" srcset="large.jpg"&gt;
+    &lt;source media="(min-width: 400px)" srcset="medium.jpg"&gt;
+    &lt;img src="small.jpg" alt="Responsive image"&gt;
+&lt;/picture&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="completeLesson(3)">Mark as Complete</button>
+                `
+            }
+        };
+
+        // Quiz Questions
+        const quizQuestions = [
+            {
+                question: "Which HTML5 element is used to define the main content of a document?",
+                options: ["&lt;main&gt;", "&lt;content&gt;", "&lt;body&gt;", "&lt;section&gt;"],
+                correct: 0
+            },
+            {
+                question: "What is the purpose of the &lt;nav&gt; element?",
+                options: ["To create navigation links", "To define a new section", "To add notes to the page", "To create a new paragraph"],
+                correct: 0
+            },
+            {
+                question: "Which attribute is used to make an input field required?",
+                options: ["required", "mandatory", "must", "needed"],
+                correct: 0
+            },
+            {
+                question: "What does the &lt;article&gt; element represent?",
+                options: ["A self-contained composition", "A sidebar", "A footer", "A header"],
+                correct: 0
+            },
+            {
+                question: "Which HTML5 element is used for embedding video content?",
+                options: ["&lt;video&gt;", "&lt;media&gt;", "&lt;movie&gt;", "&lt;embed&gt;"],
+                correct: 0
+            }
+        ];
+
+        // Initialize the tutorial
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            updateProgressStats();
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const section = this.dataset.section;
+                
+                // Update active tab
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding section
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+            });
+        });
+
+        // Start a lesson
+        function startLesson(lessonId) {
+            if (lessons[lessonId]) {
+                document.getElementById('lessonContent').innerHTML = lessons[lessonId].content;
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-section="lessons"]').classList.add('active');
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                document.getElementById('lessons').classList.add('active');
+            }
+        }
+
+        // Complete a lesson
+        function completeLesson(lessonId) {
+            if (!completedLessons.includes(lessonId)) {
+                completedLessons.push(lessonId);
+                currentProgress += 25;
+                updateProgress();
+                updateProgressStats();
+                
+                // Show success animation
+                const button = event.target;
+                const originalText = button.textContent;
+                button.innerHTML = '<span class="success-checkmark"></span> Completed!';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }, 2000);
+            }
+        }
+
+        // Start quiz
+        function startQuiz() {
+            let currentQuestion = 0;
+            let userAnswers = [];
+            
+            function showQuestion() {
+                if (currentQuestion >= quizQuestions.length) {
+                    showQuizResults();
+                    return;
+                }
+                
+                const question = quizQuestions[currentQuestion];
+                const quizHTML = `
+                    <div class="question">
+                        <h4>Question ${currentQuestion + 1} of ${quizQuestions.length}</h4>
+                        <p>${question.question}</p>
+                        <div class="options">
+                            ${question.options.map((option, index) => `
+                                <div class="option" onclick="selectOption(${index}, ${currentQuestion})">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn" disabled>Next Question</button>
+                `;
+                
+                document.getElementById('quizContainer').innerHTML = quizHTML;
+            }
+            
+            window.selectOption = function(optionIndex, questionIndex) {
+                userAnswers[questionIndex] = optionIndex;
+                
+                // Update UI
+                document.querySelectorAll('.option').forEach((opt, index) => {
+                    opt.classList.remove('selected');
+                    if (index === optionIndex) {
+                        opt.classList.add('selected');
+                    }
+                });
+                
+                document.getElementById('nextBtn').disabled = false;
+            };
+            
+            window.nextQuestion = function() {
+                currentQuestion++;
+                showQuestion();
+            };
+            
+            function showQuizResults() {
+                let correctAnswers = 0;
+                userAnswers.forEach((answer, index) => {
+                    if (answer === quizQuestions[index].correct) {
+                        correctAnswers++;
+                    }
+                });
+                
+                const percentage = Math.round((correctAnswers / quizQuestions.length) * 100);
+                quizScore = percentage;
+                
+                let feedback = '';
+                if (percentage >= 80) {
+                    feedback = 'Excellent! You have a solid understanding of HTML5!';
+                } else if (percentage >= 60) {
+                    feedback = 'Good job! You understand the basics well.';
+                } else {
+                    feedback = 'Keep practicing! Review the lessons and try again.';
+                }
+                
+                const resultsHTML = `
+                    <div class="results">
+                        <div class="score">${percentage}%</div>
+                        <div class="feedback">${feedback}</div>
+                        <p>You got ${correctAnswers} out of ${quizQuestions.length} questions correct.</p>
+                        <button class="btn btn-primary" onclick="location.reload()">Take Quiz Again</button>
+                    </div>
+                `;
+                
+                document.getElementById('quizContainer').innerHTML = resultsHTML;
+                updateProgress();
+                updateProgressStats();
+            }
+            
+            showQuestion();
+        }
+
+        // Validate practice exercises
+        function validatePractice(exerciseId) {
+            const code = document.getElementById(`practice${exerciseId}`).value.toLowerCase();
+            let result = '';
+            let isCorrect = false;
+            
+            if (exerciseId === 1) {
+                // Check for blog post structure
+                const hasHeader = code.includes('<header>') || code.includes('<h1>') || code.includes('<h2>');
+                const hasMain = code.includes('<main>') || code.includes('<article>') || code.includes('<section>');
+                const hasFooter = code.includes('<footer>');
+                const hasNav = code.includes('<nav>');
+                
+                if (hasHeader && hasMain && hasFooter) {
+                    result = '<div style="color: var(--secondary-color); font-weight: 600;">✅ Great job! Your blog structure looks good!</div>';
+                    isCorrect = true;
+                } else {
+                    result = '<div style="color: #ef4444;">❌ Try including &lt;header&gt;, &lt;main&gt;, and &lt;footer&gt; elements.</div>';
+                }
+            } else if (exerciseId === 2) {
+                // Check for contact form
+                const hasForm = code.includes('<form>');
+                const hasInput = code.includes('<input') || code.includes('<textarea>');
+                const hasLabel = code.includes('<label>');
+                const hasButton = code.includes('<button>') || code.includes('type="submit"');
+                
+                if (hasForm && hasInput && hasLabel && hasButton) {
+                    result = '<div style="color: var(--secondary-color); font-weight: 600;">✅ Perfect! Your contact form is well-structured!</div>';
+                    isCorrect = true;
+                } else {
+                    result = '<div style="color: #ef4444;">❌ Make sure to include &lt;form&gt;, &lt;label&gt;, &lt;input&gt;, and &lt;button&gt; elements.</div>';
+                }
+            }
+            
+            document.getElementById(`practice${exerciseId}-result`).innerHTML = result;
+            
+            if (isCorrect && !practiceResults[exerciseId]) {
+                practiceResults[exerciseId] = true;
+                currentProgress += 10;
+                updateProgress();
+                updateProgressStats();
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = `${currentProgress}%`;
+        }
+
+        // Update progress statistics
+        function updateProgressStats() {
+            const statsHTML = `
+                <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius); text-align: center;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Overall Progress</h4>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--primary-color);">${currentProgress}%</div>
+                </div>
+                <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius); text-align: center;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 0.5rem;">Lessons Completed</h4>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--secondary-color);">${completedLessons.length}/3</div>
+                </div>
+                <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius); text-align: center;">
+                    <h4 style="color: var(--accent-color); margin-bottom: 0.5rem;">Quiz Score</h4>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--accent-color);">${quizScore}%</div>
+                </div>
+            `;
+            
+            document.getElementById('progressStats').innerHTML = statsHTML;
+            
+            // Update achievements
+            const achievements = [];
+            if (completedLessons.length >= 1) achievements.push('🎓 First Lesson Complete');
+            if (completedLessons.length >= 3) achievements.push('🏆 All Lessons Complete');
+            if (quizScore >= 80) achievements.push('🧠 Quiz Master');
+            if (Object.keys(practiceResults).length >= 2) achievements.push('💻 Practice Champion');
+            if (currentProgress >= 100) achievements.push('🌟 HTML5 Expert');
+            
+            const achievementsHTML = achievements.map(achievement => 
+                `<div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius); text-align: center; border: 2px solid var(--accent-color);">
+                    <div style="font-weight: 600; color: var(--accent-color);">${achievement}</div>
+                </div>`
+            ).join('');
+            
+            document.getElementById('achievements').innerHTML = achievementsHTML || '<p style="text-align: center; color: var(--text-secondary);">Complete lessons and exercises to earn achievements!</p>';
+        }
+    </script>
+</body>
+</html>

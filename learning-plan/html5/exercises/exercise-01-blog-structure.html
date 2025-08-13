@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 1: Blog Post Structure</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .exercise {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .hint {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .solution {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            display: none;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Exercise 1: Create a Blog Post Structure</h1>
+        <p>Practice using semantic HTML5 elements to structure a blog post.</p>
+    </header>
+
+    <main>
+        <section class="exercise">
+            <h2>Task</h2>
+            <p>Create an HTML5 document structure for a blog post about "The Benefits of Learning HTML5". Your structure should include:</p>
+            
+            <ul>
+                <li>Proper DOCTYPE declaration</li>
+                <li>Semantic elements: &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;</li>
+                <li>Meta tags for SEO and mobile responsiveness</li>
+                <li>Appropriate heading hierarchy (h1, h2, h3)</li>
+                <li>Navigation menu with at least 3 links</li>
+                <li>Main content area with article</li>
+                <li>Sidebar with related content</li>
+                <li>Footer with copyright information</li>
+            </ul>
+
+            <div class="hint">
+                <h3>💡 Hint</h3>
+                <p>Start with the basic HTML5 structure and then add semantic elements. Remember that &lt;main&gt; should contain the primary content, and &lt;aside&gt; is perfect for sidebars.</p>
+            </div>
+
+            <button onclick="showSolution()">Show Solution</button>
+            <button onclick="hideSolution()">Hide Solution</button>
+
+            <div id="solution" class="solution">
+                <h3>Solution:</h3>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;meta name="description" content="Learn about the benefits of HTML5 for modern web development"&gt;
+    &lt;meta name="keywords" content="HTML5, web development, semantic elements"&gt;
+    &lt;title&gt;The Benefits of Learning HTML5&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Web Development Blog&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#tutorials"&gt;Tutorials&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;header&gt;
+                &lt;h2&gt;The Benefits of Learning HTML5&lt;/h2&gt;
+                &lt;p&gt;Published on &lt;time datetime="2024-01-15"&gt;January 15, 2024&lt;/time&gt;&lt;/p&gt;
+            &lt;/header&gt;
+
+            &lt;section&gt;
+                &lt;h3&gt;Introduction&lt;/h3&gt;
+                &lt;p&gt;HTML5 has revolutionized web development with its new features and capabilities...&lt;/p&gt;
+            &lt;/section&gt;
+
+            &lt;section&gt;
+                &lt;h3&gt;Key Benefits&lt;/h3&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;Semantic elements for better structure&lt;/li&gt;
+                    &lt;li&gt;Native multimedia support&lt;/li&gt;
+                    &lt;li&gt;Improved accessibility&lt;/li&gt;
+                    &lt;li&gt;Mobile-friendly features&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/section&gt;
+
+            &lt;footer&gt;
+                &lt;p&gt;Author: John Doe&lt;/p&gt;
+                &lt;p&gt;Tags: HTML5, Web Development, Tutorial&lt;/p&gt;
+            &lt;/footer&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+
+    &lt;aside&gt;
+        &lt;h3&gt;Related Articles&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;CSS3 Best Practices&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;JavaScript Fundamentals&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Responsive Design Tips&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/aside&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2024 Web Development Blog. All rights reserved.&lt;/p&gt;
+        &lt;p&gt;Follow us on &lt;a href="#"&gt;Twitter&lt;/a&gt; and &lt;a href="#"&gt;GitHub&lt;/a&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+        </section>
+
+        <section class="exercise">
+            <h2>Your Turn!</h2>
+            <p>Now try creating your own blog post structure. You can use the solution as a reference, but try to create something unique with your own content and structure.</p>
+            
+            <div class="hint">
+                <h3>🎯 Challenge</h3>
+                <p>Try adding a &lt;figure&gt; element with an image and caption, or include a &lt;blockquote&gt; for a quote. Experiment with different semantic elements!</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSolution() {
+            document.getElementById('solution').style.display = 'block';
+        }
+        
+        function hideSolution() {
+            document.getElementById('solution').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
