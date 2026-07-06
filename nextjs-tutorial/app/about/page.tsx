@@ -1,0 +1,19 @@
+export default function About() {
+    return (
+      <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
+        <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+          <h1 className="text-4xl font-bold text-center sm:text-left">
+            About Us
+          </h1>
+          <section>
+            <h2 className="text-2xl font-bold text-center sm:text-left">
+              Gods Among Men
+            </h2>
+            <p>
+              We are gods among men, and we will make your dreams come true.
+            </p>
+          </section>
+        </main>
+      </div>
+    );
+  }
